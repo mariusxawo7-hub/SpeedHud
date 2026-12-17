@@ -41,13 +41,13 @@ public class SpeedHud : BasePlugin
             var v = pawn.AbsVelocity;
             var speed = (int)Math.Round(Math.Sqrt(v.X * v.X + v.Y * v.Y));
             var b = player.Buttons;
-            string Key(PlayerButtons k, string label) =>
-                (b & k) != 0 ? $"<font color='#00ff66'>{label}</font>" : "<font color='#777777'>_</font>";
+            string Key(PlayerButtons k, string label, string color = "#00ff66") =>
+                (b & k) != 0 ? $"<font color='{color}'>{label}</font>" : "<font color='#777777'>_</font>";
 
             player.PrintToCenterHtml(
-                $"<font color='#ffffff'>{speed} u/s</font><br>" +
-                $"{Key(PlayerButtons.Speed, "SHIFT")} {Key(PlayerButtons.Forward, "W")} {Key(PlayerButtons.Walk, "ALT")}<br>" +
-                $"{Key(PlayerButtons.Moveleft, "A")} {Key(PlayerButtons.Back, "S")} {Key(PlayerButtons.Moveright, "D")} | {Key(PlayerButtons.Jump, "JUMP")} {Key(PlayerButtons.Duck, "CTRL")}");
+                $"<font class='fontSize-l' color='#ffffff'>{speed} u/s</font><br>" +
+                $"{Key(PlayerButtons.Forward, "W")} {Key(PlayerButtons.Walk, "ALT")}<br>" +
+                $"{Key(PlayerButtons.Moveleft, "A", "#ff3333")} {Key(PlayerButtons.Back, "S")} {Key(PlayerButtons.Moveright, "D", "#ff3333")} | {Key(PlayerButtons.Jump, "JUMP")}");
         }
     }
 }
