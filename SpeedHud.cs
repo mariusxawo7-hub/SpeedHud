@@ -45,7 +45,7 @@ public class SpeedHud : BasePlugin
                 (b & k) != 0 ? $"<font color='{color}'>{label}</font>" : "<font color='#777777'>_</font>";
 
             player.PrintToCenterHtml(
-                $"<font class='fontSize-l' color='#ffffff'>{speed} u/s</font><br>" +
+                $"<font color='#ffffff'>{speed} u/s</font><br>" +
                 $"{Key(PlayerButtons.Forward, "W")} {Key(PlayerButtons.Walk, "ALT")}<br>" +
                 $"{Key(PlayerButtons.Moveleft, "A", "#ff3333")} {Key(PlayerButtons.Back, "S")} {Key(PlayerButtons.Moveright, "D", "#ff3333")} | {Key(PlayerButtons.Jump, "JUMP")}");
         }
