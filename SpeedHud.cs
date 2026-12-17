@@ -39,17 +39,15 @@ public class SpeedHud : BasePlugin
             if (pawn == null || !pawn.IsValid) continue;
 
             var v = pawn.AbsVelocity;
-            var speedUnits = Math.Sqrt(v.X * v.X + v.Y * v.Y);
-            var speedMs = (speedUnits * 0.0254).ToString("0.00");
+            var speed = (int)Math.Round(Math.Sqrt(v.X * v.X + v.Y * v.Y));
             var b = player.Buttons;
             string Key(PlayerButtons k, string label) =>
                 (b & k) != 0 ? $"<font color='#00ff66'>{label}</font>" : "<font color='#777777'>_</font>";
 
             player.PrintToCenterHtml(
-                $"<font class='fontSize-l' color='#ffffff'>{speedMs} m/s</font><br>" +
-                $"{Key(PlayerButtons.Forward, "W")}<br>" +
-                $"{Key(PlayerButtons.Moveleft, "A")} {Key(PlayerButtons.Back, "S")} {Key(PlayerButtons.Moveright, "D")}<br>" +
-                $"{Key(PlayerButtons.Speed, "SHIFT")} {Key(PlayerButtons.Jump, "JUMP")} {Key(PlayerButtons.Duck, "CTRL")} {Key(PlayerButtons.Walk, "ALT")}");
+                $"<font color='#ffffff'>{speed} u/s</font><br>" +
+                $"{Key(PlayerButtons.Speed, "SHIFT")} {Key(PlayerButtons.Forward, "W")} {Key(PlayerButtons.Walk, "ALT")}<br>" +
+                $"{Key(PlayerButtons.Moveleft, "A")} {Key(PlayerButtons.Back, "S")} {Key(PlayerButtons.Moveright, "D")} | {Key(PlayerButtons.Jump, "JUMP")} {Key(PlayerButtons.Duck, "CTRL")}");
         }
     }
 }
